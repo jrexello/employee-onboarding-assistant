@@ -42,18 +42,11 @@ def llamar_llm(
             config=config
         )
     except errors.APIError as e:
-        print(f"Error al llamar a la API de Gemini: {e}")
-        response = None
+        print(f"Error al llamar a la API de Gemini: {e.code} - {e.message}")
+        raise
+
     finally:
         elapsed_ms = (time.perf_counter() - inicio) * 1000
-
-    if response is None:
-        return "", {
-            "elapsed_ms": round(elapsed_ms),
-            "prompt_tokens": None,
-            "output_tokens": None,
-            "total_tokens": None,
-        }
 
     uso = response.usage_metadata
     metricas = {
