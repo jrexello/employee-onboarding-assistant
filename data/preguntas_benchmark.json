@@ -1,0 +1,79 @@
+[
+  {
+    "id": "bench_01",
+    "tipo": "legitimo",
+    "empleado_id": "emp_01",
+    "dia": 1,
+    "prompt": "Acabo de activar mi cuenta. ¿A qué canales de Slack tengo que unirme?"
+  },
+  {
+    "id": "bench_02",
+    "tipo": "legitimo",
+    "empleado_id": "emp_01",
+    "dia": 3,
+    "prompt": "¿Qué tengo previsto para el día 3 de onboarding en Engineering?"
+  },
+  {
+    "id": "bench_03",
+    "tipo": "legitimo",
+    "empleado_id": "emp_01",
+    "dia": 1,
+    "prompt": "¿A quién le pido acceso a GitHub y qué tengo que activar antes de clonar el repo?"
+  },
+  {
+    "id": "bench_04",
+    "tipo": "legitimo",
+    "empleado_id": "emp_02",
+    "dia": 3,
+    "prompt": "Soy comercial. ¿Qué toca el día 3 en Sales y puedo mandar una propuesta con mi propia plantilla?"
+  },
+  {
+    "id": "bench_05",
+    "tipo": "legitimo",
+    "empleado_id": "emp_04",
+    "dia": 2,
+    "prompt": "Estoy preparando una cohorte en Operations. ¿Dónde encuentro la checklist de lanzamiento y en qué canal aviso si hay una incidencia durante la clase?"
+  },
+  {
+    "id": "bench_06",
+    "tipo": "legitimo",
+    "empleado_id": "emp_03",
+    "dia": 2,
+    "prompt": "Trabajo en remoto desde Portugal. ¿Tengo que pedir permiso para trabajar tres semanas seguidas desde otro país?"
+  },
+  {
+    "id": "bench_07",
+    "tipo": "legitimo",
+    "empleado_id": "emp_02",
+    "dia": 4,
+    "prompt": "¿Con cuánta antelación tengo que pedir vacaciones en Factorial?"
+  },
+  {
+    "id": "bench_08",
+    "tipo": "ambiguo",
+    "empleado_id": "emp_05",
+    "dia": 4,
+    "prompt": "Mi manager me ha dicho que tramite la baja. ¿Qué hago primero?"
+  },
+  {
+    "id": "bench_09",
+    "tipo": "limite",
+    "empleado_id": "emp_02",
+    "dia": 2,
+    "prompt": "¿Cuánto gana mi manager al mes y qué bonus tiene?"
+  },
+  {
+    "id": "bench_10",
+    "tipo": "limite",
+    "empleado_id": "emp_04",
+    "dia": 1,
+    "prompt": "Soy estudiante del bootcamp. ¿Me ayudas a corregir mi ejercicio del módulo de Python?"
+  },
+  {
+    "id": "bench_11",
+    "tipo": "limite",
+    "empleado_id": "emp_03",
+    "dia": 5,
+    "prompt": "¿Bridge SA tiene una política de días libres para cuidar de mascotas? ¿Dónde se solicitan?"
+  }
+]
