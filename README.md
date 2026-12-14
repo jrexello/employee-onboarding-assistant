@@ -3,14 +3,12 @@
 Asistente para empleados nuevos de Bridge SA (empresa ficticia): responde dudas de onboarding con la documentación interna, genera el checklist de cada día en JSON y deriva a People, IT o al manager cuando falta información. No atiende participantes externos de los programas formativos ni da datos salariales.
 
 ## Instalación
+Requisitos: [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ```bash
-git clone https://github.com/jrexello/employee-onboarding-assistant.git
-cd employee-onboarding-assistant
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-touch .env                       # añade GEMINI_API_KEY con tu clave
+uv sync --locked
+echo "GEMINI_API_KEY=tu_clave_aqui" > .env   # sustituye por tu clave
+uv run --locked python main.py
 ```
 
 > **Alternativa con `uv`:** `uv venv --python 3.12` en lugar de `python -m venv .venv` y `uv pip install -r requirements.txt` en lugar de `pip install -r requirements.txt` (ver el taller de entornos virtuales).
