@@ -34,6 +34,9 @@ FUERA_DE_DOMINIO = re.compile(
 
 ONBOARDING = re.compile(
     r"\b(?:bridge sa|onboarding|incorporacion|bienvenida|primer(?:a|os)? (?:dia|semana|pasos)"
+    r"|dia (?:[1-5]|uno|dos|tres|cuatro|cinco)"
+    r"|(?:primer|segundo|tercer|cuarto|quinto) dia"
+    r"|oficinas?|sedes?|horarios?|jornada laboral"
     r"|slack|notion|github|jira|hubspot|crm|factorial|google (?:workspace|calendar)"
     r"|staging|pair programming|shadowing|pipeline|portatil|equipo de it|soporte tecnico|it"
     r"|vacaciones|festivos|dias personales|puente obligatorio|baja\w*|excedencia"
