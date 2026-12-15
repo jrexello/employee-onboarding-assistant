@@ -1,12 +1,15 @@
 """Orquestación: turno de chat y checklist (dueño: B).
-
-STUB del día 1: el flujo completo ya funciona con los stubs de los demás
-módulos. Mantened las firmas de procesar_turno y generar_checklist.
 """
 
 from context import seleccionar_contexto
 from gemini_client import llamar_llm
 from validators import clasificar, validar
+from prompts import construir_prompt_chat
+
+MENSAJES_RECHAZO = {
+    "sensitive": "No puedo dar datos personales ni el salario de otros empleados. Consúltalo en privado con tu manager.",
+    "out_of_scope": "Este canal solo atiende el onboarding de empleados de Bridge SA.",
+}
 
 
 def respuesta_ok(mensaje: str, data: dict | None = None) -> dict:
@@ -32,7 +35,7 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
         return respuesta_ok(
             "Rechazado sin llamar al modelo",
             {
-                "respuesta": f"TODO: mensaje de rechazo para {categoria}",
+                "respuesta": MENSAJES_RECHAZO.get(categoria, "No puedo responder a tu consulta."),
                 "docs_usados": [],
                 "metricas": None,
             },
@@ -42,7 +45,7 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
     dia = state.get("dia_onboarding", 1)
     docs, faq = seleccionar_contexto(mensaje, empleado, dia)
 
-    prompt = f"TODO: prompt real con {len(docs)} docs y {len(faq)} FAQ\n\n{mensaje}"
+    prompt = construir_prompt_chat(empleado, dia, docs, faq, state["messages"], mensaje)
     texto, metricas = llamar_llm(prompt)
 
     state["messages"].append({"role": "user", "text": mensaje})
