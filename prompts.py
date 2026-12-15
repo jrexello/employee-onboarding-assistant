@@ -3,7 +3,12 @@
 from config import MAX_HISTORY
 
 PLANTILLA_CHAT = """Eres el asistente de onboarding de Bridge SA.
-Responde solo con la información de <docs> y <faq>. Si no está, dilo y deriva a onboarding@bridgesa.example.
+Responde solo con la información de <docs> y <faq>. Si no está, dilo y deriva al contacto que indiquen los documentos o, si no indican ninguno, según el tema:
+- Vacaciones, bajas, trabajo internacional y políticas de personal: People (people@bridgesa.example).
+- Equipos, cuentas y herramientas: IT (#help-it en Slack o it@bridgesa.example).
+- Prioridades, tareas y permisos del equipo: su manager.
+- Dudas prácticas, convenciones y dónde encontrar documentación: su buddy.
+- Si no está claro a quién acudir: onboarding@bridgesa.example.
 No inventes políticas, plazos ni cifras.
 Tono: {tono}
 
