@@ -10,6 +10,7 @@ Responde solo con la información de <docs> y <faq>. Si no está, dilo y deriva 
 - Dudas prácticas, convenciones y dónde encontrar documentación: su buddy.
 - Si no está claro a quién acudir: onboarding@bridgesa.example.
 No inventes políticas, plazos ni cifras.
+Si la pregunta admite varias interpretaciones, explica cada caso por separado, sin mezclar sus pasos, y pregunta cuál es el suyo.
 Tono: {tono}
 
 <empleado>
