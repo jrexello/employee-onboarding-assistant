@@ -156,7 +156,7 @@ def construir_prompt_chat(empleado: dict, dia: int, docs: list[dict],
         pregunta=pregunta,
     )
 
-def construir_prompt_checklist(empleado: dict, dia: int, docs: list[dict]):
+def construir_prompt_checklist(empleado: dict, dia: int, docs: list[dict]) -> str:
     return PLANTILLA_CHECKLIST.format(
         tono = elegir_tono(dia, empleado.get("perfil", "")),
         dia = dia,

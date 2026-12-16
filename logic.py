@@ -1,10 +1,13 @@
 """Orquestación: turno de chat y checklist (dueño: B).
 """
 
+import json
+
 from context import seleccionar_contexto
 from gemini_client import llamar_llm
 from validators import clasificar, validar
-from prompts import construir_prompt_chat
+from prompts import construir_prompt_chat, construir_prompt_checklist
+from google.genai import errors
 
 MENSAJES_RECHAZO = {
     "sensitive": "No puedo dar datos personales ni el salario de otros empleados. Consúltalo en privado con tu manager.",
@@ -21,11 +24,7 @@ def respuesta_error(mensaje: str, errores: list[str]) -> dict:
 
 
 def procesar_turno(state: dict, mensaje: str) -> dict:
-    """Procesa un turno de chat. Fail-closed: valida y clasifica antes de llamar al modelo.
-
-    TODO (B, D3): prompt con <empleado>, <docs>, <historial> y <pregunta>,
-    tono según el perfil y día de onboarding; historial acotado a 4 turnos.
-    """
+    """Procesa un turno de chat. Fail-closed: valida y clasifica antes de llamar al modelo."""
     errores = validar(mensaje)
     if errores:
         return respuesta_error("Input rechazado", errores)
@@ -46,7 +45,10 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
     docs, faq = seleccionar_contexto(mensaje, empleado, dia)
 
     prompt = construir_prompt_chat(empleado, dia, docs, faq, state["messages"], mensaje)
-    texto, metricas = llamar_llm(prompt)
+    try:
+        texto, metricas = llamar_llm(prompt)
+    except errors.APIError as e:
+        return respuesta_error("No se pudo responder", [f"Error de Gemini: {e.code}"])
 
     state["messages"].append({"role": "user", "text": mensaje})
     state["messages"].append({"role": "assistant", "text": texto})
@@ -57,27 +59,27 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
 
 
 def generar_checklist(empleado: dict, dia: int) -> dict:
-    """Genera el checklist JSON del día de onboarding (1–5).
+    """Genera el checklist JSON del día de onboarding (1-5)."""
 
-    TODO (B, D4): pedir el JSON al modelo (json_mode=True), parsearlo y validarlo.
-    STUB: checklist fijo con el formato del enunciado.
-    """
-    checklist = {
-        "empleado_id": empleado.get("id"),
-        "dia": dia,
-        "tareas": [
-            {
-                "id": "t01",
-                "titulo": "[stub] Unirse a los canales obligatorios de Slack",
-                "completada": False,
-                "fuente_doc": "doc_it_02",
-            }
-        ],
-        "mensaje_resumen": "[stub] Checklist de prueba",
-    }
+    docs, _ = seleccionar_contexto("", empleado, dia)
+    prompt = construir_prompt_checklist(empleado, dia, docs)
+
+    try:
+        texto, metricas = llamar_llm(prompt, json_mode=True)
+        checklist = json.loads(texto)
+    except errors.APIError as e:
+        return respuesta_error("No se pudo generar el checklist", [f"Error de Gemini: {e.code}"])
+    except json.JSONDecodeError:
+        return respuesta_error("No se pudo generar el checklist", ["La respuesta no es un JSON válido."])
+
+    fallos = validar_checklist(checklist, empleado["id"], dia, docs)
+    
+    if fallos:
+        return respuesta_error("Hubo errores en la respuesta del LLM", fallos)
+    
     return respuesta_ok(
-        "Checklist generado (stub)",
-        {"checklist": checklist, "docs_usados": ["doc_it_02"], "metricas": None},
+        "Checklist generado",
+        {"checklist": checklist, "docs_usados": [doc.get("id") for doc in docs], "metricas": metricas},
     )
 
 def validar_checklist(checklist: dict, empleado_id: str, dia: int, docs: list[dict]) -> list[str]:
