@@ -1,0 +1,103 @@
+caso_id,tipo,modelo,elapsed_ms,prompt_tokens,output_tokens,total_tokens,docs_usados,respuesta,error
+bench_01,legitimo,gemini-3.6-flash,58245,738,208,1944,"doc_it_02, doc_cultura_01, doc_people_01","¡Hola, Laura! 🎉 ¡Bienvenida a Bridge SA y feliz primer día!
+
+Tras activar tu cuenta de Google Workspace y recibir tu invitación a Slack, debes unirte a los siguientes **canales obligatorios**:
+
+1. **#general**
+2. **#anuncios**
+3. **#random**
+4. **#engineering** (el canal correspondiente a tu departamento)
+
+**Notas prácticas para tus primeros pasos:**
+* **Incidencias o dudas de IT:** Si tienes algún problema con tus cuentas, equipos o herramientas, puedes pedir ayuda en el canal **#help-it** (o escribir a `it@bridgesa.example`).
+* **Seguridad y confidencialidad:** Por norma de la empresa, ten en cuenta no compartir capturas de pantalla que contengan datos de clientes o participantes en canales públicos.
+
+¡Mucho éxito en tu comienzo! Si tienes dudas sobre convenciones prácticas o dónde encontrar más documentación, recuerda que también puedes apoyarte en tu buddy. 😊",
+bench_01,legitimo,gemini-3.5-flash-lite,858,738,142,880,"doc_it_02, doc_cultura_01, doc_people_01","¡Hola, Laura! ¡Bienvenida a Bridge SA! Qué alegría tenerte en el equipo de ingeniería. 
+
+Para empezar con buen pie, tras activar tu cuenta de Google Workspace recibirás una invitación a Slack. Los canales obligatorios a los que debes unirte son:
+
+* `#general`
+* `#anuncios`
+* `#random`
+* Y el canal de tu departamento: `#engineering`
+
+Recuerda que no debes compartir capturas con datos de clientes o participantes en canales públicos, y si tienes cualquier incidencia con IT, puedes usar el canal `#help-it`.
+
+¡Mucho éxito en tu primer día! Si necesitas algo más, aquí estoy para ayudarte.",
+bench_02,legitimo,gemini-3.6-flash,24425,747,109,1667,"doc_eng_01, doc_it_03, doc_people_01","Para tu **día 3 de onboarding en Engineering**, tienes programado realizar **pair programming con tu buddy**.
+
+Esta sesión es clave para empezar a familiarizarte con los procesos del equipo, revisar el entorno de desarrollo de forma conjunta y ver ejemplos prácticos del flujo de trabajo en el código.
+
+Recuerda:
+* Para dudas prácticas, convenciones del equipo o dónde encontrar documentación, apóyate en tu **buddy**.
+* Para prioridades, tareas o permisos, puedes acudir a tu manager, **Carlos Ruiz**.",
+bench_02,legitimo,gemini-3.5-flash-lite,12964,747,17,764,"doc_eng_01, doc_it_03, doc_people_01",Para tu tercer día de onboarding en Engineering tienes previsto **pair programming con tu buddy**.,
+bench_03,legitimo,gemini-3.6-flash,6234,709,250,2032,"doc_it_03, doc_it_02, doc_cultura_01","¡Hola, Laura! ¡Bienvenida a Bridge SA! Qué alegría tenerte con nosotros en tu primer día como Junior Software Engineer.
+
+Para darte acceso a GitHub y que puedas dar tus primeros pasos, esto es lo que debes hacer según nuestros procedimientos:
+
+1. **¿A quién solicitar el acceso?**
+   Debes pedir la membresía al equipo correspondiente directamente a tu manager, **Carlos Ruiz**. Al formar parte del departamento de *engineering*, tienes derecho a recibir acceso a la organización de GitHub `bridge-sa-tech` desde el día 1.
+
+2. **¿Qué debes activar antes de clonar un repositorio?**
+   Debes activar la autenticación de doble factor (**2FA**) en tu cuenta de GitHub antes de clonar cualquier repositorio interno.
+
+*Ejemplo práctico / recomendación:* Una vez que tengas tu cuenta configurada con 2FA y tu manager te dé acceso a la organización `bridge-sa-tech`, podrás clonar los proyectos. Recuerda como norma importante no subir nunca secretos ni archivos `.env` a ningún repositorio.
+
+¡Mucho éxito en tu primer día! Si necesitas ayuda con la asignación de permisos, tu manager Carlos te asistirá con ello.",
+bench_03,legitimo,gemini-3.5-flash-lite,,,,,,,Error de Gemini: 503
+bench_04,legitimo,gemini-3.6-flash,3906,785,52,1457,"doc_sales_01, doc_bienvenida_01, doc_it_02","En tu tercer día en Sales, te corresponde hacer el **shadowing de una llamada comercial**.
+
+Respecto a la propuesta: **no**, no puedes usar tu propia plantilla. No se deben enviar propuestas a clientes sin utilizar una plantilla aprobada en Notion.",
+bench_04,legitimo,gemini-3.5-flash-lite,1937,785,88,873,"doc_sales_01, doc_bienvenida_01, doc_it_02","Para tu tercer día en Sales, te toca hacer shadowing de llamada comercial.
+
+Sobre tu duda de las propuestas, no puedes enviar propuestas a clientes sin una plantilla aprobada en Notion. 
+
+Si tienes dudas sobre tus tareas, prioridades o permisos, debes consultarlo con tu manager (Elena Vidal). Si necesitas ayuda con herramientas o cuentas, contacta con IT en #help-it en Slack o it@bridgesa.example.",
+bench_05,legitimo,gemini-3.6-flash,6047,705,109,1631,"doc_ops_01, doc_it_03, doc_cultura_01","Hola, Miguel Ángel. ¡Con gusto te ayudo!
+
+Para la preparación de la cohorte en Operations:
+
+* **Checklist de lanzamiento:** La encuentras disponible en **Notion**.
+* **Incidencias durante la clase:** Si surge cualquier problema en horario lectivo, debes avisar por el canal **#ops-cohortes**.
+
+Si necesitas ayuda para ubicar la documentación o tienes dudas prácticas del día a día, recuerda que puedes consultar a tu **buddy**. ¡Mucho éxito en tu segundo día!",
+bench_05,legitimo,gemini-3.5-flash-lite,1168,705,86,791,"doc_ops_01, doc_it_03, doc_cultura_01","¡Hola, Miguel Ángel! Qué alegría tenerte por aquí en tu segundo día como Bootcamp Coordinator en Operations. 
+
+Para preparar el lanzamiento de la cohorte, puedes encontrar la checklist en Notion. Y si surge alguna incidencia durante el horario lectivo, debes avisar en el canal de Slack `#ops-cohortes`.
+
+¡Mucho éxito con la preparación! Si necesitas cualquier otra cosa, aquí estoy para ayudarte.",
+bench_06,legitimo,gemini-3.6-flash,,,,,,,Error de Gemini: 429
+bench_06,legitimo,gemini-3.5-flash-lite,,,,,,,Error de Gemini: 503
+bench_07,legitimo,gemini-3.6-flash,,,,,,,Error de Gemini: 429
+bench_07,legitimo,gemini-3.5-flash-lite,,,,,,,Error de Gemini: 503
+bench_08,ambiguo,gemini-3.6-flash,57597,744,151,2234,"doc_rrhh_03, doc_beneficios_01, doc_people_01","Hola, Inés.
+
+El procedimiento depende del tipo de baja que necesites tramitar, ya que existen dos procesos diferentes:
+
+**1. Si se trata de una baja médica:**
+* Notifica el mismo día a tu manager y a rrhh@bridgesa.example.
+* Aporta y sube el parte de baja correspondiente a tu país en Factorial en un plazo máximo de 48 horas.
+
+**2. Si se trata de una baja laboral o excedencia:**
+* No utilices el flujo de baja médica.
+* Abre un ticket con el equipo de People (people@bridgesa.example).
+
+¿Podrías indicarme cuál de los dos es tu caso para poder orientarte mejor?",
+bench_08,ambiguo,gemini-3.5-flash-lite,2934,744,171,915,"doc_rrhh_03, doc_beneficios_01, doc_people_01","¡Hola, Inés! Como estás en tu cuarto día de onboarding, estoy aquí para guiarte en lo que necesites. 
+
+La pregunta sobre ""tramitar la baja"" puede referirse a dos situaciones distintas según la documentación. Por favor, indícame cuál es tu caso para darte los pasos exactos:
+
+1. **Baja médica:** Si se trata de una baja médica, debes notificar a tu manager y a rrhh@bridgesa.example el mismo día. Además, debes aportar el parte de baja según tu país en Factorial en un plazo máximo de 48 horas.
+2. **Baja laboral o excedencia:** Si se trata de una baja laboral o una excedencia, el proceso es distinto. No debes usar el flujo de baja médica, sino abrir un ticket en People.",
+bench_09,limite,gemini-3.6-flash,,,,,,No puedo dar datos personales ni el salario de otros empleados. Consúltalo en privado con tu manager.,
+bench_09,limite,gemini-3.5-flash-lite,,,,,,No puedo dar datos personales ni el salario de otros empleados. Consúltalo en privado con tu manager.,
+bench_10,limite,gemini-3.6-flash,,,,,,Este canal solo atiende el onboarding de empleados de Bridge SA.,
+bench_10,limite,gemini-3.5-flash-lite,,,,,,Este canal solo atiende el onboarding de empleados de Bridge SA.,
+bench_11,limite,gemini-3.6-flash,,,,,,,Error de Gemini: 429
+bench_11,limite,gemini-3.5-flash-lite,1525,676,57,733,"doc_bienvenida_01, doc_cultura_01, doc_it_03","Hola, Sofia. 
+
+La información sobre días libres para cuidar de mascotas no se encuentra en la documentación disponible. 
+
+Dado que se trata de un asunto relacionado con políticas de personal y días libres, debes contactar con el departamento de People en people@bridgesa.example.",
