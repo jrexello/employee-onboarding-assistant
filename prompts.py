@@ -34,10 +34,57 @@ Tono: {tono}
 </pregunta>
 """
 
+TONOS_POR_PERFIL = {
+    "dev_junior": "amigable e informativo. Prioriza explicaciones sencillas y ejemplos prácticos.",
+    "comercial": "profesional y cercano. Evita tecnicismos y prioriza las herramientas comerciales.",
+    "remoto_eu": "amigable pero profesional. Evita expresiones populares españolas y prioriza las políticas de trabajo remoto e internacional."
+}
+
 TONOS_POR_DIA = {
     1: "bienvenida cercana; prioriza accesos y primeros pasos.",
     3: "directo, sin repetir la bienvenida; prioriza conocer al equipo, sus procesos y las primeras tareas.",
 }
+
+TONO_DEFECTO = "profesional y claro; responde solo con la información de los documentos."
+
+PLANTILLA_CHECKLIST = """
+Eres el encargado de onboarding de una empresa.
+Responde únicamente con un JSON que tenga esta estructura:
+
+{{
+    empleado_id: str,
+    dia: int,
+    tareas: [
+        {{
+            titulo: str,
+            fuente_doc: str,
+            completada: bool
+        }}
+    ],
+    mensaje_resumen: str
+}}
+
+Donde los campos son:
+empleado_id: Identificador del empleado, que es {empleado_id} 
+dia: Día de onboarding simulado (1 - 5) 
+tareas: Lista de acciones para ese día 
+tareas[].titulo: Qué debe hacer el empleado, en lenguaje claro 
+tareas[].fuente_doc: Id del documento de `onboarding_docs.json` que justifica la tarea 
+tareas[].completada: false al generar el plan (el empleado aún no la ha hecho) 
+mensaje_resumen: Frase corta de orientación para ese día
+
+Prepara el plan del día {dia} de onboarding de este empleado usando solo la información de <docs>
+No inventes tareas, políticas ni plazos.
+Tono: {tono}
+
+<empleado>
+{empleado}
+</empleado>
+
+<docs>
+{docs}
+</docs>
+"""
 
 
 def bloque_empleado(empleado: dict, dia: int) -> str:
@@ -89,13 +136,31 @@ def bloque_historial(messages: list[dict]) -> str:
     return "\n".join(lineas)
 
 
+def elegir_tono(dia: int, perfil: str) -> str:
+    """Elige un tono apropiado segun la situacion"""
+    tonos = [TONOS_POR_DIA.get(dia, TONO_DEFECTO)]
+    if perfil in TONOS_POR_PERFIL:
+        tonos.append(TONOS_POR_PERFIL[perfil])
+
+    return "\n".join(tonos)
+
+
 def construir_prompt_chat(empleado: dict, dia: int, docs: list[dict],
                           faq: list[dict], messages: list[dict], pregunta: str) -> str:
     return PLANTILLA_CHAT.format(
-        tono=TONOS_POR_DIA.get(dia, "profesional y claro; responde solo con la información de los documentos."),
+        tono=elegir_tono(dia, empleado.get("perfil", "")),
         empleado=bloque_empleado(empleado, dia),
         docs=bloque_docs(docs),
         faq=bloque_faq(faq),
         historial=bloque_historial(messages),
         pregunta=pregunta,
+    )
+
+def construir_prompt_checklist(empleado: dict, dia: int, docs: list[dict]):
+    return PLANTILLA_CHECKLIST.format(
+        tono = elegir_tono(dia, empleado.get("perfil", "")),
+        dia = dia,
+        empleado = bloque_empleado(empleado, dia),
+        empleado_id = empleado.get("id", "Desconocido"),
+        docs = bloque_docs(docs)
     )
