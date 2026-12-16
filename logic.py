@@ -79,3 +79,33 @@ def generar_checklist(empleado: dict, dia: int) -> dict:
         "Checklist generado (stub)",
         {"checklist": checklist, "docs_usados": ["doc_it_02"], "metricas": None},
     )
+
+def validar_checklist(checklist: dict, empleado_id: str, dia: int, docs: list[dict]) -> list[str]:
+    if not isinstance(checklist, dict):
+        return ["La respuesta no es un objeto JSON."]
+
+    errores = []
+    if checklist.get("empleado_id", "") != empleado_id:
+        errores.append("El empleado_id no coincide con el pedido.")
+    if checklist.get("dia", "") != dia:
+        errores.append("El día no coincide con el pedido.")
+    if not checklist.get("mensaje_resumen"):
+        errores.append("Falta el mensaje_resumen.")
+
+    tareas = checklist.get("tareas")
+    if not isinstance(tareas, list) or not tareas:
+        errores.append("El checklist no tiene tareas.")
+        return errores
+
+    ids_validos = [doc["id"] for doc in docs]
+    for tarea in tareas:
+        if not isinstance(tarea, dict):
+            errores.append("Hay una tarea con formato incorrecto.")
+            continue
+        if not tarea.get("titulo"):
+            errores.append("Hay una tarea sin título.")
+        if tarea.get("fuente_doc") not in ids_validos:
+            errores.append(f"Documento no válido: {tarea.get('fuente_doc')}")
+        if tarea.get("completada") is not False:
+            errores.append("Todas las tareas deben empezar sin completar.")
+    return errores
