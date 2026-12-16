@@ -7,7 +7,7 @@ from config import DATA_DIR, PAUSA_BENCHMARK, MODELS
 from state import inicializar_estado
 from logic import procesar_turno
 from context import buscar_empleado
-from report import guardar_csv
+from report import guardar_csv, guardar_informe
 
 def cargar_preguntas() -> list[dict]:
     """Lee los casos de data/preguntas_benchmark.json."""
@@ -53,4 +53,6 @@ def ejecutar_benchmark() -> list[dict]:
 
     ruta = guardar_csv(filas)
     print(f"  CSV guardado en {ruta}")
+    ruta_informe = guardar_informe(filas, ruta)
+    print(f"  Informe guardado en {ruta_informe}")
     return filas

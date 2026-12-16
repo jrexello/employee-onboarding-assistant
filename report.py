@@ -4,7 +4,7 @@ import csv
 from datetime import datetime
 from pathlib import Path
 
-from config import OUTPUT_DIR
+from config import MODELS, OUTPUT_DIR, TEMPERATURE
 
 
 def guardar_csv(filas: list[dict]) -> Path:
@@ -34,3 +34,31 @@ def calcular_medias(filas: list[dict], modelo: str) -> dict:
         "ms": round(sum(tiempos) / len(tiempos)),
         "tokens": round(sum(tokens) / len(tokens))
     }
+
+def guardar_informe(filas: list[dict], ruta_csv: Path) -> Path:
+    """Guarda un informe con las medias por modelo y los errores."""
+    lineas = [
+        "# Informe del benchmark",
+        "",
+        f"- Temperatura: {TEMPERATURE}",
+        f"- Datos: {ruta_csv.name}",
+        "",
+        "| Modelo | Casos medidos | Latencia media (ms) | Tokens medios |",
+        "|---|---|---|---|",
+    ]
+    for modelo in MODELS:
+        medias = calcular_medias(filas, modelo)
+        lineas.append(f"| {modelo} | {medias['casos']} | {medias['ms']} | {medias['tokens']} |")
+
+    lineas.append("")
+    lineas.append("## Errores")
+    lineas.append("")
+    for fila in filas:
+        if fila["error"]:
+            lineas.append(f"- {fila['caso_id']} con {fila['modelo']}: {fila['error']}")
+
+    ruta = OUTPUT_DIR / ruta_csv.name.replace(".csv", ".md")
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write("\n".join(lineas))
+
+    return ruta
