@@ -18,4 +18,4 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "output"
 
-PAUSA_BENCHMARK = 13
+PAUSA_BENCHMARK = 13  # 5 peticiones/min en el plan gratuito

@@ -11,6 +11,8 @@ from config import MODEL, TEMPERATURE
 
 load_dotenv()
 
+ESPERAS_REINTENTO = (15, 30, 60)
+
 def llamar_llm(
     prompt: str,
     *,
@@ -34,19 +36,22 @@ def llamar_llm(
         response_mime_type="application/json" if json_mode else "text/plain"
     )
 
-    inicio = time.perf_counter()
-    try:
-        response = client.models.generate_content(
-            model=model,
-            contents=prompt,
-            config=config
-        )
-    except errors.APIError as e:
-        print(f"Error al llamar a la API de Gemini: {e.code} - {e.message}")
-        raise
+    for espera in (*ESPERAS_REINTENTO, None):
+        inicio = time.perf_counter()
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config=config
+            )
+            break
+        except errors.APIError as e:
+            print(f"Error al llamar a la API de Gemini: {e.code} - {e.message}")
+            if e.code not in (429, 503) or espera is None:
+                raise
+            time.sleep(espera)
 
-    finally:
-        elapsed_ms = (time.perf_counter() - inicio) * 1000
+    elapsed_ms = (time.perf_counter() - inicio) * 1000
 
     uso = response.usage_metadata
     metricas = {
