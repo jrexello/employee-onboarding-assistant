@@ -8,6 +8,7 @@ from gemini_client import llamar_llm
 from validators import clasificar, validar
 from prompts import construir_prompt_chat, construir_prompt_checklist
 from google.genai import errors
+from config import MODEL
 
 MENSAJES_RECHAZO = {
     "sensitive": "No puedo dar datos personales ni el salario de otros empleados. Consúltalo en privado con tu manager.",
@@ -23,7 +24,7 @@ def respuesta_error(mensaje: str, errores: list[str]) -> dict:
     return {"status": "error", "mensaje": mensaje, "data": {"errores": errores}}
 
 
-def procesar_turno(state: dict, mensaje: str) -> dict:
+def procesar_turno(state: dict, mensaje: str, model: str = MODEL) -> dict:
     """Procesa un turno de chat. Fail-closed: valida y clasifica antes de llamar al modelo."""
     errores = validar(mensaje)
     if errores:
@@ -46,7 +47,7 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
 
     prompt = construir_prompt_chat(empleado, dia, docs, faq, state["messages"], mensaje)
     try:
-        texto, metricas = llamar_llm(prompt)
+        texto, metricas = llamar_llm(prompt, model=model)
     except errors.APIError as e:
         return respuesta_error("No se pudo responder", [f"Error de Gemini: {e.code}"])
 

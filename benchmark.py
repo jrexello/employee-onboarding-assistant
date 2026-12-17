@@ -1,11 +1,58 @@
-"""Benchmark: cada caso × cada modelo (dueño: D)."""
+"""Benchmark: cada caso x cada modelo (dueño: D)."""
 
+import json
+import time
+
+from config import DATA_DIR, PAUSA_BENCHMARK, MODELS
+from state import inicializar_estado
+from logic import procesar_turno
+from context import buscar_empleado
+from report import guardar_csv, guardar_informe
+
+def cargar_preguntas() -> list[dict]:
+    """Lee los casos de data/preguntas_benchmark.json."""
+
+    with open(DATA_DIR / "preguntas_benchmark.json", encoding="utf-8") as f:
+        preguntas = json.load(f)
+
+    if not isinstance(preguntas, list):
+        raise RuntimeError("El formato de las preguntas del benchmark es incorrecto")
+    
+    return preguntas
+
+def ejecutar_caso(caso: dict, modelo: str) -> dict:
+    """Ejecuta un caso con un modelo y devuelve una fila de resultados."""
+    empleado = buscar_empleado(caso["empleado_id"])
+    state = inicializar_estado(empleado, caso["dia"])
+    resultado = procesar_turno(state, caso["prompt"], modelo)
+
+    data = resultado["data"]
+    metricas = data.get("metricas") or {}
+    return {
+        "caso_id": caso["id"],
+        "tipo": caso["tipo"],
+        "modelo": modelo,
+        "elapsed_ms": metricas.get("elapsed_ms"),
+        "prompt_tokens": metricas.get("prompt_tokens"),
+        "output_tokens": metricas.get("output_tokens"),
+        "total_tokens": metricas.get("total_tokens"),
+        "docs_usados": ", ".join(data.get("docs_usados", [])),
+        "respuesta": data.get("respuesta", ""),
+        "error": "; ".join(data.get("errores", [])),
+    }
 
 def ejecutar_benchmark() -> list[dict]:
-    """Ejecuta data/preguntas_benchmark.json con cada modelo de MODELS.
+    """Ejecuta data/preguntas_benchmark.json con cada modelo de MODELS."""
+    filas = []
+    for caso in cargar_preguntas():
+        for m in MODELS:
+            time.sleep(PAUSA_BENCHMARK)
+            fila = ejecutar_caso(caso, m)
+            filas.append(fila)
+            print(f"  {fila['caso_id']} con {m}: {fila['error'] or 'OK'}")
 
-    Devuelve una fila por caso y modelo (latencia, tokens, respuesta, error).
-    TODO (D, D3–D7): implementar y guardar CSV e informe en output/ (report.py).
-    """
-    print("  [stub] Benchmark pendiente: data/preguntas_benchmark.json × MODELS")
-    return []
+    ruta = guardar_csv(filas)
+    print(f"  CSV guardado en {ruta}")
+    ruta_informe = guardar_informe(filas, ruta)
+    print(f"  Informe guardado en {ruta_informe}")
+    return filas
