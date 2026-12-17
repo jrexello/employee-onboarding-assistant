@@ -1,6 +1,6 @@
 """Punto de entrada: demos numeradas del Team Challenge (dueño: B).
 
-Con el esqueleto del día 1 todas las demos se ejecutan sin API (stubs).
+Ejecuta las demos del asistente y, opcionalmente, el benchmark.
 """
 
 import json
