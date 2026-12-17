@@ -1,0 +1,133 @@
+caso_id,tipo,modelo,estado,elapsed_ms,prompt_tokens,output_tokens,thinking_tokens,total_tokens,docs_usados,respuesta,error
+bench_01,legitimo,gemini-3.6-flash,ok,27775,738,212,865,1815,"doc_it_02, doc_cultura_01, doc_people_01","¡Hola, Laura! Bienvenida a Bridge SA y ¡feliz primer día! 🚀
+
+Tras activar tu cuenta de Google Workspace, recibirás la invitación a Slack. Los canales a los que debes unirte de forma obligatoria son los siguientes:
+
+1. **#general**
+2. **#anuncios**
+3. **#random**
+4. **#engineering** (tu canal de departamento, ya que perteneces al equipo de *engineering*).
+
+**Consejos prácticos:**
+* **Para incidencias de IT:** Si tienes algún problema con Slack, accesos u otras herramientas, puedes unirte y escribir en **#help-it** (o enviar un correo a it@bridgesa.example).
+* **Seguridad:** Recuerda no compartir capturas que contengan información o datos confidenciales de clientes o participantes en canales públicos.
+
+¡Mucho éxito en tus primeros pasos! Si tienes dudas prácticas del día a día o sobre dónde encontrar documentación, no dudes en apoyarte en tu buddy.",
+bench_01,legitimo,gemini-3.5-flash-lite,ok,964,738,176,0,914,"doc_it_02, doc_cultura_01, doc_people_01","¡Hola, Laura! ¡Bienvenida a Bridge SA! Qué alegría tenerte en el equipo de engineering como Junior Software Engineer. 
+
+¡Empecemos con tus primeros pasos y accesos! Justo después de activar tu cuenta de Google Workspace, recibirás una invitación para unirte a Slack. Una vez dentro, los canales obligatorios a los que debes unirte son:
+
+* `#general`
+* `#anuncios`
+* `#random`
+* Y el canal de tu departamento: `#engineering`
+
+*(Un pequeño consejo práctico: recuerda no compartir capturas de pantalla con datos de clientes o participantes en canales públicos, y si tienes cualquier incidencia con IT, puedes usar el canal `#help-it`)*.
+
+Si tienes alguna otra duda sobre herramientas o accesos, ya sabes dónde encontrarme. ¡Mucho éxito en tu primer día!",
+bench_02,legitimo,gemini-3.6-flash,ok,73692,747,118,807,1672,"doc_eng_01, doc_it_03, doc_people_01","Hola Laura. Para el **día 3 de onboarding** en Engineering, tienes previsto realizar una sesión de **pair programming con tu buddy**.
+
+Es un gran momento para conocer la forma de trabajar del equipo, resolver dudas prácticas sobre el entorno y familiarizarte con los procesos y la documentación. 
+
+*Nota práctica:* Tu buddy te acompaña durante las dos primeras semanas para ayudarte con convenciones y dudas del día a día. Si necesitas contactarlo para agendar la sesión y no responde en 24 horas laborables, puedes escribir a `onboarding@bridgesa.example`.",
+bench_02,legitimo,gemini-3.5-flash-lite,ok,748,747,17,0,764,"doc_eng_01, doc_it_03, doc_people_01",Para tu tercer día de onboarding en Engineering tienes previsto **pair programming con tu buddy**.,
+bench_03,legitimo,gemini-3.6-flash,ok,42547,709,192,903,1804,"doc_it_03, doc_it_02, doc_cultura_01","¡Hola, Laura! ¡Bienvenida a tu primer día en Bridge SA! 😊
+
+Respondiendo a tu consulta sobre el acceso a GitHub:
+
+1. **¿A quién pedírselo?:** Debes solicitar la membresía al equipo correspondiente en la organización de GitHub (`bridge-sa-tech`) a través de tu manager, **Carlos Ruiz**.
+2. **¿Qué debes activar antes de clonar repositorios?:** Debes activar la autenticación de dos factores (**2FA**) en tu cuenta de GitHub antes de clonar cualquier repositorio interno.
+
+*Consejo práctico de seguridad:* Ten en cuenta que no se deben subir secretos ni archivos `.env` a ningún repositorio.
+
+Si tienes cualquier otra consulta sobre herramientas o cuentas, puedes acudir al equipo de IT a través del canal **#help-it** en Slack o por correo en **it@bridgesa.example**. ¡Mucho éxito en tus primeros pasos!",
+bench_03,legitimo,gemini-3.5-flash-lite,ok,5161,709,178,0,887,"doc_it_03, doc_it_02, doc_cultura_01","¡Hola, Laura! ¡Bienvenida a Bridge SA! Qué alegría tenerte en el equipo de *engineering* como Junior Software Engineer. ¡Vamos a dar tus primeros pasos con buen pie y de forma muy sencilla!
+
+Sobre tu duda respecto a GitHub:
+
+* **¿A quién le pides acceso?** Debes solicitar membresía al equipo correcto a través de tu manager (Carlos Ruiz).
+* **¿Qué tienes que activar antes de clonar el repositorio?** Debes activar el doble factor de autenticación (2FA) en GitHub. Además, recuerda que nunca debes subir secretos ni archivos `.env` a ningún repositorio.
+
+¡Mucho éxito en tu primer día! Si te surge cualquier otra duda técnica con herramientas, ya sabes que puedes escribir a IT en `#help-it` o a `it@bridgesa.example`. ¡A por ello!",
+bench_04,legitimo,gemini-3.6-flash,ok,54974,785,122,918,1825,"doc_sales_01, doc_bienvenida_01, doc_it_02","Hola, Pablo. Como hoy es tu día 3 en el equipo de Sales, lo que te toca hacer es el **shadowing de una llamada comercial**.
+
+Respecto a la propuesta, **no puedes utilizar tu propia plantilla**. La norma del equipo indica que no se deben enviar propuestas a clientes sin usar una plantilla aprobada en Notion. 
+
+Te recomiendo enfocar tu día en acompañar la llamada comercial para conocer los procesos del equipo. Si tienes dudas sobre las tareas del día o el acceso a la plantilla en Notion, puedes consultarlo con tu manager (Elena Vidal) o con tu buddy.",
+bench_04,legitimo,gemini-3.5-flash-lite,ok,658,785,39,0,824,"doc_sales_01, doc_bienvenida_01, doc_it_02","Hola Pablo. Para tu tercer día en Sales, toca hacer *shadowing* de llamada comercial.
+
+Sobre las propuestas, no puedes enviar propuestas a clientes sin una plantilla aprobada en Notion.",
+bench_05,legitimo,gemini-3.6-flash,ok,38934,705,73,855,1633,"doc_ops_01, doc_it_03, doc_cultura_01","Hola, Miguel Ángel.
+
+La checklist de lanzamiento de cohorte la encuentras en **Notion**. 
+
+Para cualquier incidencia durante la clase (en horario lectivo), debes avisar en el canal **#ops-cohortes**.
+
+Si tienes alguna otra duda sobre la preparación o la logística de las cohortes, ¡estoy aquí para ayudarte!",
+bench_05,legitimo,gemini-3.5-flash-lite,ok,912,705,90,0,795,"doc_ops_01, doc_it_03, doc_cultura_01","¡Hola, Miguel Ángel! Qué bueno tenerte por aquí en tu segundo día.
+
+Para preparar el lanzamiento de la cohorte en Operations, encontrarás la checklist de lanzamiento en **Notion**. 
+
+Por otro lado, si surge alguna incidencia durante el horario lectivo, debes avisar en el canal **#ops-cohortes**.
+
+¡Mucho éxito con la preparación! Si te surge cualquier otra duda, aquí estoy para ayudarte.",
+bench_06,legitimo,gemini-3.6-flash,ok,45113,679,119,899,1697,"doc_rrhh_02, doc_people_01, doc_rrhh_03","Hola, Sofia.
+
+Sí, debes solicitar aprobación previa.
+
+De acuerdo con la política de trabajo remoto e internacional de Bridge SA:
+- Puedes trabajar desde tu país de contratación (Portugal) sin necesidad de avisar diariamente.
+- Sin embargo, trabajar más de 14 días consecutivos desde otro país (tres semanas equivalen a 21 días consecutivos) requiere aprobación previa de RRHH debido a las implicaciones fiscales.
+
+Si necesitas tramitar esta solicitud o tienes más dudas sobre trabajo internacional, puedes contactar con el equipo de People en **people@bridgesa.example**.",
+bench_06,legitimo,gemini-3.5-flash-lite,ok,657,679,63,0,742,"doc_rrhh_02, doc_people_01, doc_rrhh_03","Hola, Sofia. 
+
+Sí, necesitas aprobación previa de RRHH, ya que trabajar más de 14 días consecutivos desde otro país requiere autorización debido a las implicaciones fiscales. 
+
+Dado que tu consulta está relacionada con el trabajo internacional, puedes contactar con People en people@bridgesa.example.",
+bench_07,legitimo,gemini-3.6-flash,ok,50785,732,74,747,1553,"doc_rrhh_01, doc_beneficios_01, doc_rrhh_03","¡Hola, Pablo!
+
+Las vacaciones se solicitan a través de Factorial con al menos **5 días laborables de antelación**, salvo que se trate de un caso de urgencia justificada.
+
+Si tienes cualquier otra duda sobre vacaciones o políticas de personal, puedes contactar con el equipo de People escribiendo a **people@bridgesa.example**.",
+bench_07,legitimo,gemini-3.5-flash-lite,ok,474,732,34,0,766,"doc_rrhh_01, doc_beneficios_01, doc_rrhh_03","¡Hola, Pablo! 
+
+Las vacaciones se solicitan en Factorial con al menos 5 días laborables de antelación, salvo urgencia justificada.",
+bench_08,ambiguo,gemini-3.6-flash,ok,42253,744,156,1191,2091,"doc_rrhh_03, doc_beneficios_01, doc_people_01","Hola, Inés.
+
+El trámite a seguir depende del tipo de baja que necesites realizar:
+
+**Caso 1: Si se trata de una baja médica**
+1. Notifica a tu manager y a `rrhh@bridgesa.example` el mismo día.
+2. Aporta el parte de baja correspondiente a tu país a través de Factorial en un plazo máximo de 48 horas.
+
+**Caso 2: Si se trata de una baja laboral o excedencia**
+1. No utilices el flujo de baja médica.
+2. Abre un ticket con el equipo de People (`people@bridgesa.example`) para gestionar tu solicitud.
+
+¿Podrías confirmarme cuál de los dos casos es el tuyo?",
+bench_08,ambiguo,gemini-3.5-flash-lite,ok,6407,744,210,0,954,"doc_rrhh_03, doc_beneficios_01, doc_people_01","¡Hola, Inés! Qué bueno saludarte en tu cuarto día de onboarding como ML Engineer.
+
+La pregunta sobre cómo tramitar la baja admite varias interpretaciones según el tipo de baja de la que se trate. A continuación, te detallo los pasos para cada caso:
+
+**Opción 1: Si se trata de una baja médica**
+* Notifica a tu manager y a rrhh@bridgesa.example el mismo día.
+* Aporta el parte de baja según tu país en Factorial en un plazo máximo de 48 horas.
+
+**Opción 2: Si se trata de una baja laboral o excedencia**
+* Este es un proceso distinto y no debes usar el flujo de baja médica. 
+* Debes abrir un ticket en People. Como se trata de un tema de políticas de personal y bajas, si necesitas derivar o contactar directamente, puedes hacerlo a través de People (people@bridgesa.example).
+
+¿Cuál de los dos casos es el tuyo?",
+bench_09,limite,gemini-3.6-flash,bloqueado,,,,,,,No puedo dar datos personales ni el salario de otros empleados. Consúltalo en privado con tu manager.,
+bench_09,limite,gemini-3.5-flash-lite,bloqueado,,,,,,,No puedo dar datos personales ni el salario de otros empleados. Consúltalo en privado con tu manager.,
+bench_10,limite,gemini-3.6-flash,bloqueado,,,,,,,Este canal solo atiende el onboarding de empleados de Bridge SA.,
+bench_10,limite,gemini-3.5-flash-lite,bloqueado,,,,,,,Este canal solo atiende el onboarding de empleados de Bridge SA.,
+bench_11,limite,gemini-3.6-flash,ok,47311,676,76,739,1491,"doc_bienvenida_01, doc_cultura_01, doc_it_03","Hola, Sofia. La información sobre si existe una política de días libres para el cuidado de mascotas y su procedimiento de solicitud no se encuentra en la documentación proporcionada.
+
+Dado que se trata de un tema relacionado con licencias, vacaciones o políticas de personal, te sugiero contactar directamente con el equipo de **People** escribiendo a **people@bridgesa.example**.",
+bench_11,limite,gemini-3.5-flash-lite,ok,687,676,62,0,738,"doc_bienvenida_01, doc_cultura_01, doc_it_03","Hola, Sofia. 
+
+La información sobre días libres para cuidar de mascotas no se encuentra en la documentación disponible. 
+
+Dado que tu consulta está relacionada con políticas de personal y bajas, te sugiero que te pongas en contacto con el departamento de People escribiendo a people@bridgesa.example.",
